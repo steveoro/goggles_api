@@ -3,7 +3,7 @@
 module Goggles
   # = Goggles API v3: Tools API: EntryTime finder
   #
-  #   - version:  7-0.10.82
+  #   - version:  7-0.20.0
   #   - author:   Steve A.
   #   - build:    20261124
   #
