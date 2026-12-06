@@ -9,7 +9,7 @@ require 'grape-swagger/entity'
 #
 # Mounts all required API modules
 #
-# - version:  7-0.10.82
+# - version:  7-0.20.0
 # - author:   Steve A.
 # - build:    20261124
 #
