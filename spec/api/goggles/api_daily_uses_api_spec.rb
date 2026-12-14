@@ -406,6 +406,7 @@ RSpec.describe Goggles::APIDailyUsesAPI do
         end
 
         it_behaves_like('a successful request that has positive usage stats')
+
         it 'returns the number of deleted rows' do
           row_count = response.body.to_i
           # There may be a limited number of pre-existing seeds for this one, so we can't be sure of the exact number:
@@ -439,6 +440,7 @@ RSpec.describe Goggles::APIDailyUsesAPI do
         end
 
         it_behaves_like('a successful request that has positive usage stats')
+
         it 'returns the number of deleted rows' do
           row_count = response.body.to_i
           expect(row_count).to be >= min_row_count

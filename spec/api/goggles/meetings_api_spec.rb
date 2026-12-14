@@ -182,6 +182,7 @@ RSpec.describe Goggles::MeetingsAPI do
   describe 'POST /api/v3/meeting/clone/:id' do
     shared_examples_for('a successful JSON cloned Meeting response') do
       it_behaves_like('a successful request that has positive usage stats')
+
       it 'returns an OK message and the new row as a JSON object with some fields cleared out' do
         result = JSON.parse(response.body)
         expect(result).to have_key('msg').and have_key('new')

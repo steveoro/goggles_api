@@ -137,6 +137,7 @@ RSpec.describe Goggles::SettingsAPI do
         before { put(api_v3_setting_path(group_key:), params:, headers: admin_headers) }
 
         it_behaves_like('a successful request that has positive usage stats')
+
         it 'returns true' do
           expect(response.body).to eq('true')
         end
@@ -173,6 +174,7 @@ RSpec.describe Goggles::SettingsAPI do
         end
 
         it_behaves_like('a successful request that has positive usage stats')
+
         it 'returns true' do
           expect(response.body).to eq('true')
         end
@@ -239,6 +241,7 @@ RSpec.describe Goggles::SettingsAPI do
         end
 
         it_behaves_like('a successful request that has positive usage stats')
+
         it 'returns true' do
           expect(response.body).to eq('true')
         end
@@ -282,6 +285,7 @@ RSpec.describe Goggles::SettingsAPI do
         end
 
         it_behaves_like('a successful request that has positive usage stats')
+
         it 'returns true' do
           expect(response.body).to eq('true')
         end

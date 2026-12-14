@@ -415,6 +415,7 @@ RSpec.describe Goggles::CategoryTypesAPI do
         before { post(api_v3_category_types_clone_path, params: valid_params, headers: admin_headers) }
 
         it_behaves_like('a successful request that has positive usage stats')
+
         it 'returns an OK message and the new row as a JSON object' do
           result = JSON.parse(response.body)
           expect(result).to have_key('msg')
@@ -451,6 +452,7 @@ RSpec.describe Goggles::CategoryTypesAPI do
         end
 
         it_behaves_like('a successful request that has positive usage stats')
+
         it 'returns an OK message and the new row as a JSON object' do
           result = JSON.parse(response.body)
           expect(result).to have_key('msg')
