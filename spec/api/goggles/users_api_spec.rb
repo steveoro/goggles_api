@@ -43,6 +43,7 @@ RSpec.describe Goggles::UsersAPI do
         before { get(api_v3_user_path(id: api_user.id), headers: fixture_headers) }
 
         it_behaves_like('a successful request that has positive usage stats')
+
         it 'returns the selected row as JSON' do
           expect(response.body).to eq(api_user.to_json)
         end
@@ -130,6 +131,7 @@ RSpec.describe Goggles::UsersAPI do
         before { put(api_v3_user_path(id: api_user.id), params: expected_changes, headers: fixture_headers) }
 
         it_behaves_like('a successful request that has positive usage stats')
+
         it 'returns true' do
           expect(response.body).to eq('true')
         end

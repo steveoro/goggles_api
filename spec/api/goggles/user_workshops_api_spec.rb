@@ -132,6 +132,7 @@ RSpec.describe Goggles::UserWorkshopsAPI do
             end
 
             it_behaves_like('a successful request that has positive usage stats')
+
             it 'updates the row and returns true' do
               expect(response.body).to eq('true')
               updated_row = fixture_row2.reload

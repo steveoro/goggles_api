@@ -59,6 +59,7 @@ end
 
 shared_examples_for 'an empty but successful JSON response' do
   it_behaves_like('a successful request that has positive usage stats')
+
   it 'returns a nil JSON body' do
     expect(JSON.parse(response.body)).to be_nil
   end
@@ -66,6 +67,7 @@ end
 
 shared_examples_for 'a successful response with an empty body' do
   it_behaves_like('a successful request that has positive usage stats')
+
   it 'returns a nil body' do
     expect(response.body).to be_empty
   end
@@ -73,6 +75,7 @@ end
 
 shared_examples_for 'an empty but successful JSON list response' do
   it_behaves_like('a successful request that has positive usage stats')
+
   it 'returns an empty JSON list body' do
     expect(JSON.parse(response.body)).to eq([])
   end
@@ -82,6 +85,7 @@ end
 # - 'fixture_row' is the fetched row (request is returning fixture_row.to_json)
 shared_examples_for 'a successful JSON row response' do
   it_behaves_like('a successful request that has positive usage stats')
+
   it 'returns the selected row as JSON' do
     expect(response.body).to eq(fixture_row.to_json)
   end
@@ -92,6 +96,7 @@ end
 # - 'expected_changes' is the attribute hash containing the updates
 shared_examples_for 'a successful JSON PUT response' do
   it_behaves_like('a successful request that has positive usage stats')
+
   it 'returns true' do
     expect(response.body).to eq('true')
   end
@@ -113,6 +118,7 @@ end
 # - 'deletable_row' is the destroyed row
 shared_examples_for 'a successful JSON DELETE response' do
   it_behaves_like('a successful request that has positive usage stats')
+
   it 'returns true' do
     expect(response.body).to eq('true')
   end

@@ -37,6 +37,7 @@ RSpec.describe Goggles::SessionAPI do
       before { post(api_v3_session_path, params: { e: api_user.email, p: api_user.password, t: Rails.application.credentials.api_static_key }) }
 
       it_behaves_like('a successful new API session creation request')
+
       it 'returns a new valid JWT for the API user' do
         result = JSON.parse(response.body)
         decoded_jwt = GogglesDb::JWTManager.decode(result['jwt'], Rails.application.credentials.api_static_key)
@@ -74,6 +75,7 @@ RSpec.describe Goggles::SessionAPI do
       end
 
       it_behaves_like('a successful new API session creation request')
+
       it 'returns a new valid JWT for the API user' do
         result = JSON.parse(response.body)
         decoded_jwt = GogglesDb::JWTManager.decode(result['jwt'], Rails.application.credentials.api_static_key)
