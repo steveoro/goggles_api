@@ -22,12 +22,22 @@ RSpec.describe Goggles::GoggleCupsAPI, 'base_timings endpoint' do # rubocop:disa
   describe 'GET /api/v3/goggle_cups/base_timings' do
     let(:default_per_page) { 50 }
 
-    # Create a season with a championship year in the 3-year window that the view queries.
-    # Current ongoing season has begin_date around Mar 2026 => championship_year = 2025.
-    # The view looks for championship_year BETWEEN 2022 and 2024.
-    # A season starting in Sep 2022 => championship_year = 2022 (Sep-Dec => YEAR(begin_date)).
+    # Reference championship year used by the view when no base_year is given: it depends on the
+    # latest season not yet ended, so it changes with the contents of the DB and with the current date.
+    # (The session variable is connection-wide and may still be set by a previous request.)
+    let(:default_base_year) do
+      ActiveRecord::Base.connection.execute('SET @base_year = NULL')
+      ActiveRecord::Base.connection.select_value('SELECT goggles_db_base_year()').to_i
+    end
+
+    # Create a season with a championship year in the 3-year window that the view queries by default
+    # (championship_year BETWEEN base_year - 3 AND base_year - 1): the oldest year of the window is used,
+    # so that the fixture season is already over and can't become the reference season itself.
+    # A season starting in September => championship_year = YEAR(begin_date).
+    let(:fixture_championship_year) { default_base_year - 3 }
     let(:fixture_season) do
-      FactoryBot.create(:season, begin_date: Date.new(2022, 9, 1), end_date: Date.new(2023, 6, 30))
+      FactoryBot.create(:season, begin_date: Date.new(fixture_championship_year, 9, 1),
+                                 end_date: Date.new(fixture_championship_year + 1, 6, 30))
     end
 
     # Build a complete MIR chain that will appear in the view:
@@ -111,7 +121,7 @@ RSpec.describe Goggles::GoggleCupsAPI, 'base_timings endpoint' do # rubocop:disa
       context 'when filtering by swimmer_id with an explicit base_year that includes the fixture season,' do
         before do
           get(api_v3_goggle_cups_base_timings_path,
-              params: { swimmer_id: fixture_swimmer_id, base_year: 2025 },
+              params: { swimmer_id: fixture_swimmer_id, base_year: fixture_championship_year + 2 },
               headers: fixture_headers)
         end
 
@@ -121,7 +131,8 @@ RSpec.describe Goggles::GoggleCupsAPI, 'base_timings endpoint' do # rubocop:disa
       context 'when filtering by swimmer_id, event_type_code and an explicit base_year,' do
         before do
           get(api_v3_goggle_cups_base_timings_path,
-              params: { swimmer_id: fixture_swimmer_id, event_type_code: fixture_event_type_code, base_year: 2025 },
+              params: { swimmer_id: fixture_swimmer_id, event_type_code: fixture_event_type_code,
+                        base_year: fixture_championship_year + 2 },
               headers: fixture_headers)
         end
 
@@ -131,7 +142,7 @@ RSpec.describe Goggles::GoggleCupsAPI, 'base_timings endpoint' do # rubocop:disa
       context 'when filtering by swimmer_id with a base_year that excludes the fixture season,' do
         before do
           get(api_v3_goggle_cups_base_timings_path,
-              params: { swimmer_id: fixture_swimmer_id, base_year: 2020 },
+              params: { swimmer_id: fixture_swimmer_id, base_year: fixture_championship_year - 2 },
               headers: fixture_headers)
         end
 
